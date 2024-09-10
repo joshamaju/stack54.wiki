@@ -40,7 +40,7 @@ Called for each template file in the [`views`](./configuration#views) config dur
 
 All integrations run in the order that they are provided. For instance, for the array [express(), island()] in a user’s stack.config.js, express will run before island.
 
-## Packages
+## Official Integrations
 
 Integrations provided and maintained by stack54.
 
