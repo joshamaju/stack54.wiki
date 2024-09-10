@@ -1,5 +1,7 @@
 Integrations allow you to modify the build output or add custom functionality to your application.
 
+## API Reference
+
 ### name
 
 Every integration must have a name
@@ -33,3 +35,15 @@ Called for each template file
 ### transformHtml
 
 Called for each template file in the [`views`](./configuration#views) config during the client build phase
+
+## Ordering
+
+All integrations run in the order that they are provided. For instance, for the array [express(), island()] in a user’s stack.config.js, express will run before island.
+
+## Packages
+
+Integrations provided and maintained by stack54.
+
+- [island](https://github.com/joshamaju/stack54/tree/main/integrations/island#readme)
+- [express](https://github.com/joshamaju/stack54/tree/main/integrations/express#readme)
+- [hono](https://github.com/joshamaju/stack54/tree/main/integrations/hono#readme)
