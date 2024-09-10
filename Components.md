@@ -1,5 +1,7 @@
 stack54 ships with default components.
 
+## Outline
+
 - Head
 - HotReload
 - ClientOnly
