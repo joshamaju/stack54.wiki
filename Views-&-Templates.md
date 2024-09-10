@@ -26,7 +26,7 @@ The advantage this has over the traditional approach is that your templates are 
 
 The following utility functions work irrespective of your framework of choice
 
-### rendering
+### Rendering
 
 #### Manual
 
