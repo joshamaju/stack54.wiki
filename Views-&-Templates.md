@@ -2,7 +2,7 @@ We use [svelte](https://svelte.dev/docs/svelte-components) as our view engine. T
 
 The advantage this has over the traditional approach is that your templates are compiled at build time instead of runtime, which means you don't have to think about template caching to avoid compiling templates for every request. Your templates are compiled to plain strings which is very fast to render.
 
-## Code
+## Template
 
 ```svelte
 <script>
