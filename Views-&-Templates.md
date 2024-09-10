@@ -57,7 +57,7 @@ const render = makeFactory((name) => {
 render("home");
 ```
 
-### locals
+### Locals
 
 Utility for working with locals passed from your render function i.e express
 
