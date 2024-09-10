@@ -1,7 +1,6 @@
-## Streaming
-
 ```svelte
 <script>
+  // views/home.svelte
   import Await from "stack54/components/Await";
 
   const wait = (ms, value) => {
@@ -16,6 +15,13 @@
     <p slot="fallback">loading...</p>
     <p>{value}</p>
 </Await>
+```
+
+```ts
+import { renderToStream } from "stack54/render";
+import Component from "./views/home.svelte";
+
+renderToStream(Component, props);
 ```
 
 > Requires node version with support for `ReadableStream`
