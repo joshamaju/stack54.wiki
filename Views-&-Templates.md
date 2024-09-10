@@ -22,6 +22,55 @@ The advantage this has over the traditional approach is that your templates are 
 </html>
 ```
 
+## Utilities
+
+The following utility functions work irrespective of your framework of choice
+
+### rendering
+
+#### Manual
+
+```ts
+import { renderToString, renderToStream } from "stack54/render";
+import Component from "./views/home.svelte";
+
+// ...
+
+renderToString(Component, props);
+
+// or for streaming when using `Await`
+
+renderToStream(Component, props);
+```
+
+#### Dynamic
+
+```ts
+import { makeFactory, resolveComponent } from "stack54/render";
+
+const components = import.meta.glob("./views/**/*.svelte");
+
+const render = makeFactory((name) => {
+  return resolveComponent(`./views/${name}.svelte`, components);
+});
+
+render("home");
+```
+
+### locals
+
+Utility for working with locals passed from your render function i.e express
+
+```ts
+// home.svelte
+<script>
+  import { getLocals } from "stack54/locals";
+  const locals = getLocals();
+</script>
+
+<h1>Username: {locals.user.name}</h1>
+```
+
 ## With Express
 
 ```bash
