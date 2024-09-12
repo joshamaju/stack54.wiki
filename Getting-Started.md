@@ -1,14 +1,18 @@
-> node.js >= 18 is required
-
 ## Creating a new application
 
 ```bash
-npm i @stack54/cli -g
-stack54 new hello-world
+npx create-stack54 hello-world
+cd hello-world
 ```
 
 ## Start the development server
 
 ```bash
 npm run dev
+```
+
+## Build for production
+
+```bash
+npm run build
 ```
