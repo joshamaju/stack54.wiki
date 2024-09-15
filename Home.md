@@ -1,3 +1,3 @@
 Welcome to the stack54 wiki!
 
-[next](./Getting-Started)
+[Next - Getting Started](./Getting-Started)
