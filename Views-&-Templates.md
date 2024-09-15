@@ -69,10 +69,6 @@ import Component from "./views/home.svelte";
 // ...
 
 renderToString(Component, props);
-
-// or for streaming when using `Await`
-
-renderToStream(Component, props);
 ```
 
 #### Dynamic
