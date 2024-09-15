@@ -2,25 +2,57 @@ We use [svelte](https://svelte.dev/docs/svelte-components) as our view engine. T
 
 The advantage this has over the traditional approach is that your templates are compiled at build time instead of runtime, which means you don't have to think about template caching to avoid compiling templates for every request. Your templates are compiled to plain strings which is very fast to render.
 
-## Template
+### Workflow
+
+We perform a two step build in production (`stack54 build`). The first process treats your svelte templates as plain HTML files, processes your css and Javascript. So the following markup
 
 ```svelte
 <script>
   export let request_url;
 </script>
 
+<svelte:head>
+  <link rel="stylesheet" href="./main.css" />
+</svelte:head>
+
 <!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-</head>
-<body>
-  <h1>
-    Hello world from {request_url}
-  </h1>
-</body>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <h1>Hello world from {request_url}</h1>
+  </body>
 </html>
 ```
+
+becomes
+
+```svelte
+<script>
+  export let request_url;
+</script>
+
+<svelte:head>
+  <link rel="stylesheet" crossorigin href="/assets/main-eOhG7Zt3.css" />
+</svelte:head>
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link crossorigin rel="stylesheet" href="/assets/style-BDpUSt54.css" />
+  </head>
+  <body data-svelte-h="svelte-1wydf82">
+    <h1>Hello world from {request_url}</h1>
+  </body>
+</html>
+```
+
+Your assets hashed and minified, optimised for production.
 
 ## Utilities
 
