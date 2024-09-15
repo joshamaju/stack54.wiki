@@ -23,7 +23,7 @@ Your application entry point. default = src/entry.{js,ts,mjs,mts}
 
 Type - `Array<string>`
 
-Your template files, supports glob pattern. default = src/views/\*\*\/\*.svelte
+Your template files with client assets i.e js,css etc, supports glob pattern. default = src/views/\*\*\/\*.svelte
 
 ### build.minify
 
@@ -35,7 +35,7 @@ Minify generated Javascript and HTML files
 
 Type - `string`
 
-Final output directory
+Final output directory. default = dist
 
 ```ts
 export default defineConfig({
