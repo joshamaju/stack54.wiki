@@ -1,5 +1,20 @@
 Integrations allow you to modify the build output or add custom functionality to your application.
 
+## Quick Reference
+
+```ts
+interface Integration {
+    name: string;
+    buildStart?: () => void | Promise<void>;
+    buildEnd?: () => void | Promise<void>;
+    transformHtml?: (code: string, filename: string) => void | string | Promise<void | string>;
+    transform?: (code: string, filename: string, opts: { ssr: boolean }) => void | string | Promise<void | string>;
+    config?: (config: any, env: { command: "build" | "serve" }) => UserConfig | Promise<UserConfig | void>;
+    configResolved?: (config: ResolvedConfig) => void | Promise<void>;
+    configurePreviewServer?: (server: PreviewServer) => void | Promise<void>;
+}
+```
+
 ## API Reference
 
 ### name
@@ -30,11 +45,25 @@ Called when build ends
 
 ### transform
 
+Type - `object` or `function`
+
 Called for each template file
+
+- `function`: `(code: string, filename: string, opts: { ssr: boolean }) => void | string | Promise<void | string>;`
+- `object`:
+  - order: `pre` or `post`;
+  - handle: `function`;
 
 ### transformHtml
 
+Type - `object` or `function`
+
 Called for each template file in the [`views`](./configuration#views) config during the client build phase
+
+- `function`: `(code: string, filename: string) => void | string | Promise<void | string>;`
+- `object`:
+  - order: `pre` or `post`;
+  - handle: `function`;
 
 ## Ordering
 
