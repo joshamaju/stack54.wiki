@@ -16,3 +16,25 @@ npm run dev
 ```bash
 npm run build
 ```
+
+## Project structure
+
+### `bin/server.js`
+
+Bootstraps your application server in production.
+
+### `src/entry.(js|ts)`
+
+Application entry point, necessary for integrating your application server with the vite dev server in development.
+
+### `src/views`
+
+Your template files folder.
+
+### `static`
+
+Static/public files like images etc not touched during build.
+
+### `stack.config.js`
+
+stack54 configuration file. [more](./configuration)
