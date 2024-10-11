@@ -1,14 +1,20 @@
-We use [svelte](https://svelte.dev/docs/svelte-components) as our view engine. This makes it easy to build user interfaces as components instead of partials and layouts of traditional templating languages.
+## Benefits
 
-The advantage this has over the traditional approach is that your templates are compiled at build time instead of runtime, which means you don't have to think about template caching to avoid compiling templates for every request. Your templates are compiled to plain strings which is very fast to render.
+- compiled to html string at build time
+- significantly faster rendering
+- optimised client assets
+- compressed HTML
+- scoped styles
+
+## Build
 
 ### Workflow
 
-We perform a two step build in production (`stack54 build`). The first process treats your svelte templates as plain HTML files, processes your css and Javascript. So the following markup
+We perform a two step build in production (`stack54 build`). The first process treats your svelte templates as plain HTML files, processes your CSS and Javascript. So the following markup
 
 ```svelte
 <script>
-  export let request_url;
+  export let url;
 </script>
 
 <svelte:head>
@@ -23,7 +29,7 @@ We perform a two step build in production (`stack54 build`). The first process t
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <h1>Hello world from {request_url}</h1>
+    <h1>Hello world from {url}</h1>
   </body>
 </html>
 ```
@@ -32,7 +38,7 @@ becomes
 
 ```svelte
 <script>
-  export let request_url;
+  export let url;
 </script>
 
 <svelte:head>
@@ -47,20 +53,16 @@ becomes
     <link crossorigin rel="stylesheet" href="/assets/style-BDpUSt54.css" />
   </head>
   <body data-svelte-h="svelte-1wydf82">
-    <h1>Hello world from {request_url}</h1>
+    <h1>Hello world from {url}</h1>
   </body>
 </html>
 ```
 
 Your assets hashed and minified, optimised for production.
 
-## Utilities
+## Rendering
 
-The following utility functions work irrespective of your framework of choice
-
-### Rendering
-
-#### Manual
+### Direct
 
 ```ts
 import { renderToString, renderToStream } from "stack54/render";
@@ -69,9 +71,11 @@ import Component from "./views/home.svelte";
 // ...
 
 renderToString(Component, props);
+// or streaming
+renderToStream(Component, props);
 ```
 
-#### Dynamic
+### Dynamic
 
 ```ts
 import { makeFactory, resolveComponent } from "stack54/render";
@@ -85,37 +89,29 @@ const render = makeFactory((name) => {
 render("home");
 ```
 
+## Utilities
+
+The following utility functions work irrespective of your framework of choice
+
 ### Locals
 
-Utility for working with locals passed from your render function i.e express
+```ts
+app.use((req, res, next) => {
+  res.locals.user = { name: "Joshua" };
+});
+
+app.get("/", (req, res) => {
+  res.render("home", { url: req.url });
+});
+```
 
 ```ts
 // home.svelte
 <script>
   import { getLocals } from "stack54/locals";
   const locals = getLocals();
+  export let url;
 </script>
 
 <h1>Username: {locals.user.name}</h1>
-```
-
-## With Express
-
-```bash
-npm i @stack54/express
-```
-
-```ts
-import express from "express";
-import { register } from "@stack54/express/render";
-import { render } from "./utils/view";
-
-const app = express();
-
-// setup view engine render function
-register(app, render);
-
-app.get("/", (req, res) => {
-  return res.render("home", { request_url: req.url });
-});
 ```
