@@ -1,1 +1,1 @@
-[see](https://svelte.dev/docs/basic-markup)
+See the [svelte documentation](https://svelte.dev/docs/basic-markup). Views are not automatically hydrated on the client, see [islands](./islands) for client side hydration.
