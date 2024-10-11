@@ -86,6 +86,7 @@ const render = makeFactory((name) => {
 
 render("home");
 ```
+---
 
 ## Utilities
 
@@ -113,3 +114,14 @@ app.get("/", (req, res) => {
 
 <h1>Username: {locals.user.name}</h1>
 ```
+---
+
+## Environment variables
+
+### Private
+
+Private environment variables are only available to code that runs during SSR, which includes your templates.
+
+### Public
+
+Public environment variables are available both during SSR and in client code (scripts).
