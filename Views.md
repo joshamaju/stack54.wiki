@@ -2,6 +2,8 @@
 - [x] 🔗 Optimised client assets
 - [x] 🏝 Scoped styles
 
+Templates are svelte components, but you should think of them as plain HTML files which you can sprinkle client side Javascript for interactivity.
+
 ## Build
 
 We perform a two step build for production. The first step treats your svelte templates as plain HTML files, processes your CSS and Javascript. So the following markup
