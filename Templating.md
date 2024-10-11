@@ -61,13 +61,3 @@ some where else
   <!-- body -->
 </Document>
 ```
-
-## Environment variables
-
-### Private
-
-Private environment variables are only available to code that runs in your server, which includes your templates, because they are rendered on the server.
-
-### Public
-
-Public environment variables are available both in server and client code, client code meaning `script` tags.
