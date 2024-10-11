@@ -4,6 +4,90 @@
 
 Templates are svelte components, but you should think of them as plain HTML files which you can sprinkle client side Javascript for interactivity.
 
+## Setup
+
+A view is a single file component, the rendered output produces static HTML and CSS. To enable inserting the compiled CSS we provide a `Head` component that takes care of that i.e
+
+```svelte
+<script>
+  import { Head } from "stack54/components";
+</script>
+
+<html>
+  <head>
+    <Head />
+  </head>
+  <body></body>
+</html>
+```
+
+The `Head` component also facilitates other stack54 features like islands, streaming. And also calls to
+
+```svelte
+<svelte:head>
+  <link rel="stylesheet" href="./path.css" />
+</svelte:head>
+```
+
+without including the `Head` component means they and styles are not inserted into your rendered template. You only need to include it once, which can be done in a root component that wraps the rest of your application. i.e
+
+```svelte
+<!-- components/document.svelte -->
+<script>
+  import { Head } from "stack54/components";
+</script>
+
+<html>
+  <head>
+    <slot name="head" />
+    <Head />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+```
+
+some where else
+
+```svelte
+<script>
+  import Document from "../components/document.svelte";
+</script>
+
+<svelte:head>
+  <link rel="stylesheet" href="./path.css" />
+</svelte:head>
+
+<Document>
+  <svelte:fragment slot="head">
+    <title>Application title</title>
+  </svelte:head>
+
+  <!-- body -->
+</Document>
+```
+
+### Hot reload
+
+```svelte
+<!-- src/views/home.svelte -->
+<script>
+  import { HotReload } from "stack54/components";
+</script>
+
+<html>
+  <head>
+    <HotReload />
+  </head>
+  <body>
+    <!-- body -->
+  </body>
+</html>
+```
+
+---
+
 ## Build
 
 We perform a two step build for production. The first step treats your svelte templates as plain HTML files, processes your CSS and Javascript. So the following markup
