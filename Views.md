@@ -4,6 +4,8 @@
 
 Templates are svelte components, but you should think of them as plain HTML files which you can sprinkle client side Javascript for interactivity.
 
+> Views are not automatically hydrated on the client. See [islands](https://github.com/joshamaju/stack54/tree/main/integrations/island#readme) for client side hydration, or [manually](https://svelte.dev/docs/client-side-component-api)
+
 ## Setup
 
 A view is a single file component, the rendered output produces static HTML and CSS. To enable inserting the compiled CSS we provide a `Head` component that takes care of that i.e
@@ -17,7 +19,8 @@ A view is a single file component, the rendered output produces static HTML and 
   <head>
     <Head />
   </head>
-  <body></body>
+  <body>
+  </body>
 </html>
 ```
 
@@ -132,7 +135,7 @@ becomes
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link crossorigin rel="stylesheet" href="/assets/style-BDpUSt54.css" />
   </head>
-  <body data-svelte-h="svelte-1wydf82">
+  <body>
     <h1>Hello world from {url}</h1>
   </body>
 </html>
@@ -206,4 +209,4 @@ Private environment variables are only available to code that runs during SSR, w
 
 ### Public
 
-Public environment variables are available both during SSR and in client code (scripts).
+Public environment variables are available both during SSR and in client code (scripts) with a `PUBLIC` prefix i.e `PUBLIC_SECRET`
