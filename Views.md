@@ -8,8 +8,6 @@
 
 ## Build
 
-### Workflow
-
 We perform a two step build in production (`stack54 build`). The first process treats your svelte templates as plain HTML files, processes your CSS and Javascript. So the following markup
 
 ```svelte
