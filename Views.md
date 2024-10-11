@@ -1,10 +1,6 @@
-## Benefits
-
-- compiled to html string at build time
-- significantly faster rendering
-- optimised client assets
-- compressed HTML
-- scoped styles
+- [x] 🚀 Significantly faster rendering
+- [x] 🔗 Optimised client assets
+- [x] 🏝 Scoped styles
 
 ## Build
 
