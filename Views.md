@@ -60,13 +60,13 @@ Your assets hashed and minified, optimised for production.
 
 ```ts
 import { renderToString, renderToStream } from "stack54/render";
-import Component from "./views/home.svelte";
+import Home from "./views/home.svelte";
 
 // ...
 
-renderToString(Component, props);
+renderToString(Home, props);
 // or streaming
-renderToStream(Component, props);
+renderToStream(Home, props);
 ```
 
 ### Dynamic
