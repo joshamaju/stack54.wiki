@@ -26,7 +26,7 @@ The `Head` component also facilitates other stack54 features like islands, strea
 Not including the `Head` component means that styles and calls to `svelte:head` are not inserted into your rendered template. You only need to include it once, which can be done in a root component that wraps the rest of your application. i.e
 
 ```svelte
-components/document.svelte
+<!-- components/document.svelte -->
 <script>
   import { Head } from "stack54/components";
 </script>
