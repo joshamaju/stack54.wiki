@@ -135,4 +135,4 @@ configure [vite](https://vitejs.dev/config/)
 
 ---
 
-[Next - Integration](./Integration)
+[Next - Integration](./Integrations)
