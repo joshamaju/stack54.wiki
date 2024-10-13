@@ -2,8 +2,6 @@ Integrations allow you to modify the build output or add custom functionality to
 
 ## Official Integrations
 
-Integrations provided and maintained by stack54.
-
 - [island](https://github.com/joshamaju/stack54/tree/main/integrations/island#readme)
 - [express](https://github.com/joshamaju/stack54/tree/main/integrations/express#readme)
 - [hono](https://github.com/joshamaju/stack54/tree/main/integrations/hono#readme)
