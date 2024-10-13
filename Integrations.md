@@ -1,5 +1,13 @@
 Integrations allow you to modify the build output or add custom functionality to your application.
 
+## Official Integrations
+
+Integrations provided and maintained by stack54.
+
+- [island](https://github.com/joshamaju/stack54/tree/main/integrations/island#readme)
+- [express](https://github.com/joshamaju/stack54/tree/main/integrations/express#readme)
+- [hono](https://github.com/joshamaju/stack54/tree/main/integrations/hono#readme)
+
 ## Quick Reference
 
 ```ts
@@ -68,11 +76,3 @@ Called for each template file in the [`views`](./configuration#views) config dur
 ## Ordering
 
 All integrations run in the order that they are provided. For instance, for the array [express(), island()] in a user’s stack.config.js, express will run before island.
-
-## Official Integrations
-
-Integrations provided and maintained by stack54.
-
-- [island](https://github.com/joshamaju/stack54/tree/main/integrations/island#readme)
-- [express](https://github.com/joshamaju/stack54/tree/main/integrations/express#readme)
-- [hono](https://github.com/joshamaju/stack54/tree/main/integrations/hono#readme)
