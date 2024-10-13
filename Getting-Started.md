@@ -19,6 +19,17 @@ npm run build
 
 ## Project structure
 
+```md
+.
+├── bin/
+│   └── server.js
+├── src/
+│   ├── entry.(js|ts)
+│   └── views
+├── static
+└── stack.config.js
+```
+
 ### `bin/server.js`
 
 Bootstraps your application server in production.
