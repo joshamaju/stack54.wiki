@@ -210,3 +210,7 @@ Private environment variables are only available to code that runs during SSR, w
 ### Public
 
 Public environment variables are available both during SSR and in client code (scripts) with a `PUBLIC` prefix i.e `PUBLIC_SECRET`
+
+---
+
+[Next - Templating](./Templating)
