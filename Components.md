@@ -3,7 +3,7 @@ stack54 ships with default components.
 ## Components
 
 - Head
-- HotReload
+- LiveReload
 - ClientOnly
 - Await
 
