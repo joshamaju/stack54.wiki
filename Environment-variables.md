@@ -19,7 +19,9 @@ script tags can only access `PUBLIC_GOOGLE_MAPS_API_KEY`
 
 See the [vite](https://vite.dev/guide/env-and-mode) documentation for more.
 
-## Views
+---
+
+## In views
 
 > Be careful the environment variables you access in your views because they have access to both private and public environment variables.
 
