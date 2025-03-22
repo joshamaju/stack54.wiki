@@ -2,7 +2,7 @@ stack54 exposes your environment variables using `import.meta.env` to your serve
 
 Code intended for the client i.e `scripts` can only access public environment variables marked using the `PUBLIC_` prefix, or whatever value you define in your `publicPrefix` config.
 
-#### For example
+**For example**
 
 ```env
 PUBLIC_GOOGLE_MAPS_API_KEY=your_api_key
@@ -23,7 +23,7 @@ See the [vite](https://vite.dev/guide/env-and-mode) documentation for more.
 
 > Be careful the environment variables you access in your views because they have access to both private and public environment variables.
 
-#### For example
+**For example**
 
 ```svelte
 <script lang="ts">
