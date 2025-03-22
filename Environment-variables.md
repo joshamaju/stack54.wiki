@@ -41,6 +41,8 @@ See the [vite](https://vite.dev/guide/env-and-mode) documentation for more.
   <section>
     <main>
       <p>{public_env}</p>
+
+      <!-- you've exposed a private environment variable -->
       <p>{private_env}</p>
     </main>
 
