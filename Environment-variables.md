@@ -34,10 +34,6 @@ See the [vite](https://vite.dev/guide/env-and-mode) documentation for more.
 </script>
 
 <Document>
-  <svelte:fragment slot="head">
-    <link rel="stylesheet" href="./welcome.css" />
-  </svelte:fragment>
-
   <section>
     <main>
       <p>{public_env}</p>
