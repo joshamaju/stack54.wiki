@@ -1,1 +1,2 @@
-- Every local asset (intended to be part of the build process) should be a relative path i.e `<link rel="stylesheet" href="./style.css" />`
+- Every local asset (intended to be part of the build process) should be a relative path i.e
+`<link rel="stylesheet" href="./style.css" />`. Assets that start with `/style.css` are presumed to the static assets in the static directory.
