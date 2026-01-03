@@ -264,7 +264,7 @@ Private environment variables are only available during server-side rendering, i
 Public environment variables are available during SSR and in client-side scripts.
 They must be prefixed with `PUBLIC_`.
 
-See [Environment variables](./Environment-variables) for more.
+See [Environment variables](./006-Environment-variables) for more.
 
 ---
 
