@@ -1,5 +1,11 @@
 # Setup
 
+## New to Stack54?
+
+Use the Stack54 CLI to scaffold a new project in seconds. It sets up the recommended structure and defaults so you can jump straight into development.
+
+See: Bootstrapping a project with the CLI
+
 ## Development
 
 During development, you can either run stack54 through the Vite dev server (recommended) or run your server directly and rebuild views manually.
