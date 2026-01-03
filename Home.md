@@ -1,3 +1,3 @@
-Welcome to the stack54 wiki!
+Welcome to the stack54 documentation!
 
-[Next - Getting Started](./001--Getting-Started)
+[Next - Getting Started](./001-%E2%80%90-Getting-Started)
