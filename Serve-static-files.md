@@ -1,1 +1,0 @@
-Static assets are handled by the vite server in development. See the [express template](/templates/express/bin/server.js) on how to set it up for production.
