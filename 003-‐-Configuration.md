@@ -17,7 +17,7 @@ Your static files that are not to be processed. default = static
 
 ### entry
 
-Type - `string`
+Type - `string | string[] | Record<string, string>`
 
 Your application entry point. default = src/entry.{js,ts,mjs,mts}
 
