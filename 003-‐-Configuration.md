@@ -1,43 +1,108 @@
+# Configuration
+
+Stack54 is configured using a `stack.config.js` file at the root of your project.
+
+This file controls how views are discovered, how assets are built, and how Stack54 integrates with your server and tooling.
+
 ```ts
 // stack.config.js
 import { defineConfig } from "stack54/config";
 
 export default defineConfig({
-  // ...
+  // options
 });
 ```
 
+---
+
 ## Options
 
-### staticDir
+### `staticDir`
 
-Type - `string`
+**Type:** `string`
 
-Your static files that are not to be processed. default = static
+**Default:** `static`
 
-### entry
+Directory containing static files that should be served as-is and **not** processed by Stack54.
 
-Type - `string | string[] | Record<string, string>`
+Use this for files like:
 
-Your application entry point. default = src/entry.{js,ts,mjs,mts}
+* images
+* fonts
+* robots.txt
+* favicon.ico
 
-### views
+These files are copied directly to the output directory.
 
-Type - `Array<string>`
+```ts
+export default defineConfig({
+  staticDir: "public"
+});
+```
 
-Your template files with client assets i.e js,css etc, supports glob pattern. default = src/views/\*\*\/\*.svelte
+---
 
-### build.minify
+### `entry`
 
-Type - `boolean`
+**Type:** `string | string[] | Record<string, string>`
 
-Minify generated Javascript and HTML files
+**Default:** `src/entry.{js,ts,mjs,mts}`
 
-### build.outDir
+The application entry point used to generate the server bundle.
 
-Type - `string`
+This is typically the file that sets up your server integration and rendering logic.
 
-Final output directory. default = dist
+```ts
+export default defineConfig({
+  entry: "src/main.ts"
+});
+```
+
+---
+
+### `views`
+
+**Type:** `Array<string>`
+
+**Default:** `src/views/**/*.svelte`
+
+Glob patterns pointing to view templates that may include client assets (CSS or JS).
+
+Stack54 scans these files to discover and process referenced assets during build.
+
+```ts
+export default defineConfig({
+  views: ["src/pages/**/*.svelte"]
+});
+```
+
+---
+
+## Build options
+
+### `build.minify`
+
+**Type:** `boolean`
+
+Minifies generated HTML and JavaScript output for production.
+
+```ts
+export default defineConfig({
+  build: {
+    minify: true
+  }
+});
+```
+
+---
+
+### `build.outDir`
+
+**Type:** `string`
+
+**Default:** `dist`
+
+Final output directory for the production build.
 
 ```ts
 export default defineConfig({
@@ -47,9 +112,14 @@ export default defineConfig({
 });
 ```
 
-### build.assetPrefix
+---
 
-Prefix for generated client assets
+### `build.assetPrefix`
+
+**Type:** `string`
+
+Prefix applied to generated client asset URLs.
+Useful when serving assets from a CDN.
 
 ```ts
 export default defineConfig({
@@ -59,35 +129,53 @@ export default defineConfig({
 });
 ```
 
-### build.assetsDir
+---
 
-Directory to output generated client assets
+### `build.assetsDir`
+
+**Type:** `string`
+
+**Default:** `client`
+
+Directory where generated client assets are written.
 
 ```ts
 export default defineConfig({
   build: {
-    assetsDir: "./output-directory"
+    assetsDir: "output-directory"
   }
 });
 ```
 
-### env.dir
+---
 
-Type - `string`
+## Environment variables
 
-Environment variables directory
+### `env.dir`
+
+**Type:** `string`
+
+Directory where environment variable files are loaded from.
 
 ```ts
 export default defineConfig({
   env: {
-    dir: "./your-env-directory"
+    dir: "./env"
   }
 });
 ```
 
-### env.publicPrefix
+---
 
-Prefix for environment variables that are allowed in client code. default = PUBLIC\_
+### `env.publicPrefix`
+
+**Type:** `string`
+
+**Default:** `PUBLIC_`
+
+Prefix for environment variables that are allowed in client-side code.
+
+Variables without this prefix are only available during server-side rendering.
 
 ```ts
 export default defineConfig({
@@ -97,11 +185,17 @@ export default defineConfig({
 });
 ```
 
-### integrations
+---
 
-Type - `Array<Integration>`
+## [Integrations](https://chatgpt.com/integrations)
 
-Custom or third party plugins [see](/integrations)
+### `integrations`
+
+**Type:** `Array<Integration>`
+
+Register first-party or third-party integrations.
+
+Integrations allow you to plug into Stack54 lifecycle.
 
 ```ts
 import express from "@stack54/express/plugin";
@@ -112,25 +206,42 @@ export default defineConfig({
 });
 ```
 
-### svelte
+See the [Integrations](/integrations) documentation for more.
 
-Configure the [svelte preprocessor](https://github.com/sveltejs/vite-plugin-svelte/blob/main/docs/config.md). Only a subset of options are supported
+---
 
-- emitCss
-- extensions
-- preprocess
-- compilerOptions
+## Svelte
 
-### vite
+### `svelte`
 
-Type - `ViteUserConfig`
+Configure the Svelte preprocessor used when compiling views.
+
+Only a subset of options are supported:
+
+* `emitCss`
+* `extensions`
+* `preprocess`
+* `compilerOptions`
+
+These options map directly to the Svelte compiler configuration.
+
+---
+
+## Vite
+
+### `vite`
+
+**Type:** `ViteUserConfig`
+
+Pass custom configuration to the underlying Vite build.
 
 ```ts
-import { defineConfig } from "stack54/config";
-
 export default defineConfig({
-  vite: { plugins: [vitePlugin()] }
+  vite: {
+    plugins: [vitePlugin()]
+  }
 });
 ```
 
-configure [vite](https://vitejs.dev/config/)
+See the official Vite configuration reference for supported options:
+[https://vitejs.dev/config/](https://vitejs.dev/config/)
