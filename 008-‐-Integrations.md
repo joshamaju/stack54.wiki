@@ -1,64 +1,194 @@
-Integrations allow you to modify the build output or add custom functionality to your application.
+# Integrations
 
-## Official Integrations
+Integrations allow you to extend Stack54 by modifying the build output or adding custom functionality to your application.
 
-- [island](https://github.com/joshamaju/stack54/tree/main/integrations/island#readme)
-- [express](https://github.com/joshamaju/stack54/tree/main/integrations/express#readme)
-- [hono](https://github.com/joshamaju/stack54/tree/main/integrations/hono#readme)
+They hook into different stages of the development and build lifecycle, letting you adjust configuration, transform templates, or augment the dev server without changing core behavior.
 
-## Quick Reference
+Integrations are **opt-in**, ordered, and composable.
+
+---
+
+## When should I write an integration?
+
+You should reach for an integration when you want to:
+
+* Modify generated HTML or template output
+* Add behavior during build or dev server startup
+* Inject scripts, markers, or metadata at build time
+* Adapt Stack54 to a specific server runtime or framework
+* Build higher-level features on top of Stack54 without forking it
+
+If you just need app-level logic, configuration, or components, you probably **don’t** need an integration.
+
+---
+
+## Official integrations
+
+* [express](https://github.com/joshamaju/stack54/tree/main/integrations/express#readme)
+* [hono](https://github.com/joshamaju/stack54/tree/main/integrations/hono#readme)
+* [service worker](https://github.com/joshamaju/stack54/tree/main/integrations/service-worker#readme)
+* [island](https://github.com/joshamaju/stack54/tree/main/integrations/island#readme)
+
+---
+
+## Quick reference
 
 ```ts
 interface Integration {
-    name: string;
-    buildStart?: () => void | Promise<void>;
-    buildEnd?: () => void | Promise<void>;
-    transform?: (code: string, filename: string) => void | string | Promise<void | string>;
-    config?: (config: any, env: { command: "build" | "serve" }) => UserConfig | Promise<UserConfig | void>;
-    configResolved?: (config: ResolvedConfig) => void | Promise<void>;
-    configureServer: (server: ViteDevServer) => Maybe<void> | (() => Maybe<void>);
+  name: string;
+
+  buildStart?: () => void | Promise<void>;
+  buildEnd?: () => void | Promise<void>;
+
+  transform?: (
+    code: string,
+    filename: string
+  ) => void | string | Promise<void | string>;
+
+  config?: (
+    config: any,
+    env: { command: "build" | "serve" }
+  ) => UserConfig | Promise<UserConfig | void>;
+
+  configResolved?: (
+    config: ResolvedConfig
+  ) => void | Promise<void>;
+
+  configureServer?: (
+    server: ViteDevServer
+  ) => Maybe<void> | (() => Maybe<void>);
 }
 ```
 
-## API Reference
+---
 
-### name
+## API reference
 
-Every integration must have a name
+### `name`
+
+Every integration **must** have a name.
+
+This is used for identification, debugging, and ordering.
+
+---
 
 ## Hooks
 
-### config
+### `config`
 
-Allows you to modify user and internal configs
+Allows you to modify user and internal [configuration](./003-%E2%80%90-Configuration) before it is fully resolved.
 
-### configResolved
+This hook runs early and may return partial config overrides.
 
-Called after all integrations [`config`](./integrations#config) hook
+---
 
-### configureServer
+### `configResolved`
 
-Configure application development server
+Called after all integrations have finished running their [`config`](./integrations#config) hooks.
 
-### buildStart
+At this point, the configuration is finalized and read-only.
 
-Called when build starts
+---
 
-### buildEnd
+### `configureServer`
 
-Called when build ends
+Allows you to configure or extend the development server.
 
-### transform
+This hook only runs in development mode and can optionally return a cleanup function.
 
-Type - `object` or `function`
+---
 
-Called for each template file in the [`views`](./configuration#views) config during the client build phase
+### `buildStart`
 
-- `function`: `(code: string, filename: string) => void | string | Promise<void | string>;`
-- `object`:
-  - order: `pre` or `post`;
-  - handle: `function`;
+Called once when the build process begins.
+
+---
+
+### `buildEnd`
+
+Called once when the build process finishes.
+
+---
+
+### `transform`
+
+Called for each template file in the `[views](./003-%E2%80%90-Configuration)` config during the **client build phase**.
+
+This hook allows you to inspect or modify template output.
+
+#### Function form
+
+```ts
+(code: string, filename: string) =>
+  void | string | Promise<void | string>;
+```
+
+#### Object form
+
+```ts
+{
+  order: "pre" | "post";
+  handle: (code: string, filename: string) =>
+    void | string | Promise<void | string>;
+}
+```
+
+* `pre` runs before other transforms
+* `post` runs after other transforms
+
+> Note: Returning `void` means no changes are applied.
+
+---
 
 ## Ordering
 
-All integrations run in the order that they are provided. For instance, for the array [express(), island()] in a user’s stack.config.js, express will run before island.
+Integrations run **in the order they are provided**.
+
+For example:
+
+```ts
+integrations: [express(), island()]
+```
+
+`express` will run before `island` for **all hooks**.
+
+---
+
+## Minimal example
+
+Here’s a small integration that logs when the build starts and appends a comment to every template:
+
+```ts
+export function exampleIntegration() {
+  return {
+    name: "example",
+
+    buildStart() {
+      console.log("Build started");
+    },
+
+    transform(code: string) {
+      return `${code}\n<!-- processed by example -->`;
+    }
+  };
+}
+```
+
+Register it in your config:
+
+```ts
+import { exampleIntegration } from "./example";
+
+export default {
+  integrations: [exampleIntegration()]
+};
+```
+
+---
+
+## Important notes
+
+* `transform` only runs for templates listed in the `views` configuration
+* Transforms run **during the client build phase**
+* Integrations should be deterministic and side-effect aware
+* Prefer integrations over ad-hoc build scripts when extending Stack54 behavior
